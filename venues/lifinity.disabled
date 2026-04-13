@@ -1,0 +1,6 @@
+module.exports = {
+    name: "Lifinity",
+    fee: 0.0001, // 0.01% (Oracle-based DEX)
+    priority: "Stable",
+    description: "Market maker with low price impact"
+};

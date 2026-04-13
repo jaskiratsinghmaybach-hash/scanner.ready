@@ -1,0 +1,31 @@
+const { PublicKey } = require("@solana/web3.js");
+const { PhoenixMarket } = require("@ellipsis-labs/phoenix-sdk");
+
+module.exports = {
+  name: "Phoenix",
+  pair: "SOL/USDC",
+  fee: 0.001,
+
+  market: "7uR6jK7uP89xDSHLVbkP4SRrped1ZSmHgkmHGawEqTG3",
+
+  async fetchPrice(connection) {
+    try {
+      const marketAddress = new PublicKey(this.market);
+
+      const market = await PhoenixMarket.load(connection, marketAddress);
+
+      const bestBid = market.getBestBid();
+      const bestAsk = market.getBestAsk();
+
+      if (!bestBid || !bestAsk) return null;
+
+      const midPrice = (bestBid.price + bestAsk.price) / 2;
+
+      return midPrice;
+
+    } catch (err) {
+      console.error("[PHOENIX_ERROR]", err.message);
+      return null;
+    }
+  }
+};

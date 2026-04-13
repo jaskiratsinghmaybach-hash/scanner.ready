@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@coral-xyz/borsh": "^0.32.1",
+    "@ellipsis-labs/phoenix-sdk": "^2.0.3",
+    "@orca-so/whirlpool-sdk": "^0.4.2",
+    "@solana/buffer-layout": "^4.0.1",
+    "@solana/web3.js": "^1.98.4",
+    "dotenv": "^17.4.1"
+  }
+}
